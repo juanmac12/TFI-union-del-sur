@@ -19,21 +19,24 @@ cómo venimos trabajando. Actualizarlo cuando cambie algo importante.
   las crea `InitDb.cs`, no EF Core con migraciones; el backend es **.NET 10**, no .NET 8.
 
 ## Estado (28/11, tarde)
-- PR #1 y PR #2 mergeados en `main`.
-- PR #3 `chore/mysql-local` abierto: MySQL 8.4 local (ver abajo) + `iniciar-app.bat` + este archivo actualizado.
+- PR #1, #2, #3 (MySQL 8.4) y #4 (asistencia y partidos, Escobar) mergeados en `main`.
+- PR #6 `chore/iniciar-app-y-der` abierto: `iniciar-app.bat`, arreglo del panel web, DER en DBML. Son commits
+  que se subieron a `chore/mysql-local` después de que se mergeó el #3 y quedaron afuera.
+- PR #5 `docs/tfi-ie3` abierto: README, IE3, `APP MOBILE/CLAUDE.md`, `init.sql`.
 - No hay Issues en el repo: los PRs no tienen `Closes #`.
-- **Próximo paso:** ramas de Cantero y Escobar, luego `feat/tfi-familia-ia` (con `App.js`) y por último `docs/tfi-ie3`.
+- **Próximo paso:** aprobar #5 y #6; rama de Cantero (`feat/tfi-cuotas-reportes`) y luego `feat/tfi-familia-ia` (con `App.js`).
 
 ## Reparto de ramas
 | Orden | Rama | Quién | Estado |
 |---|---|---|---|
 | 1 | `feat/tfi-base-roles` | Valussi | PR #1 mergeado |
 | 2 | `feat/tfi-jugadores-documentacion` | Valussi | PR #2 mergeado |
-| – | `chore/mysql-local` | Valussi | PR #3 abierto |
+| – | `chore/mysql-local` | Valussi | PR #3 mergeado |
+| – | `chore/iniciar-app-y-der` | Valussi | PR #6 abierto |
 | 2 | `feat/tfi-cuotas-reportes` | Cantero | pendiente |
-| 2 | `feat/tfi-asistencia-partidos` | Escobar | pendiente; sumar `web-admin/js/asistencia.js` |
+| 2 | `feat/tfi-asistencia-partidos` | Escobar | PR #4 mergeado |
 | 3 | `feat/tfi-familia-ia` | Escobar | pendiente; sumar `web-admin/js/ia.js`; lleva `mobile/App.js` (hasta que entre, la app no abre). **Sin** `ClaudeService.cs` (ya está en `main`) |
-| 4 | `docs/tfi-ie3` | los tres | pendiente: `README.md`, `iniciar-backend.ps1` (actualizar a MySQL 8.4), `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/` |
+| 4 | `docs/tfi-ie3` | Valussi (completan los tres) | PR #5 abierto: `README.md`, `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/IE3/`. Sin IE1/IE2 (DNI, firmas) ni `iniciar-backend.ps1` (reemplazado por `iniciar-app.bat`) |
 
 Archivos por rama (desde `TFI CLAUDE`):
 - **Cantero:** `CuotasController`, `ReportesController` · `screens/admin/PanelScreen`, `CuotasScreen`,
