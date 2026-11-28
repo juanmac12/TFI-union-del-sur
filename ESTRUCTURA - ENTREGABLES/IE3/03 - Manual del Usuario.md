@@ -3,13 +3,13 @@
 Aplicación de gestión de la Fundación Unión del Sur. Este manual explica cómo usarla según el
 tipo de cuenta: **Administración**, **Entrenador** o **Familia**.
 
-> Completar con capturas de pantalla de cada sección antes de entregar.
-
 ## 1. Ingreso
 
 1. Abrí la app **Unión del Sur**.
 2. Escribí tu **correo** y tu **contraseña** y tocá **Ingresar**.
 3. La app muestra solo las secciones que corresponden a tu cuenta.
+
+<img src="capturas/01-login.png" alt="Pantalla de ingreso" width="260">
 
 - La cuenta te la entrega la Secretaría del club. Si olvidaste la contraseña, pedí que te la restablezcan.
 - Para salir, tocá el ícono de salida arriba a la derecha.
@@ -32,8 +32,13 @@ morosidad y asistencia por categoría, últimos resultados y goleadores.
 Tocando un indicador se abre la sección correspondiente. Los botones **Recordatorio IA**,
 **Partidos** y **Asistencia** abren esas funciones.
 
+<img src="capturas/02-admin-panel.png" alt="Panel de Administración" width="260">
+
 ### 2.2 Jugadores
 - **Ver el padrón:** tocá una categoría. Podés buscar por nombre o DNI.
+
+  <img src="capturas/03-admin-jugadores.png" alt="Jugadores de una categoría" width="260">
+
 - **Nueva categoría:** botón **+ Nueva**. Indicá nombre, años de nacimiento, cuota mensual y entrenador.
 - **Editar una categoría:** ícono del lápiz. Desde ahí también se puede desactivar (solo si no tiene jugadores).
 - **Nuevo jugador:** dentro de la categoría, **+ Nuevo**. Completá nombre, apellido, DNI y fecha de nacimiento.
@@ -45,6 +50,8 @@ Tocando un indicador se abre la sección correspondiente. Los botones **Recordat
 - **Ficha del jugador:** tocá un jugador para ver sus datos, si está habilitado para jugar, su
   documentación, asistencia, familia y cuotas. Desde ahí se puede **Editar** o **Dar de baja**.
 
+  <img src="capturas/04-admin-ficha.png" alt="Ficha del jugador" width="260">
+
 ### 2.3 Cuotas
 1. Elegí el mes con las flechas.
 2. Tocá **Generar cuotas** para crear la cuota de ese mes a todos los jugadores activos. Se usa el
@@ -54,6 +61,8 @@ Tocando un indicador se abre la sección correspondiente. Los botones **Recordat
 5. **Anular un pago:** tocá una cuota pagada y elegí **Anular pago**.
 
 Estados: **Pendiente** (todavía no venció), **Vencida** (pasó el día 10 sin pagarse) y **Pagada**.
+
+<img src="capturas/05-admin-cuotas.png" alt="Cuotas del mes" width="260">
 
 ### 2.4 Documentación (seguro y carnet de liga)
 La lista muestra, por jugador, el estado del seguro y del carnet, y si está habilitado para jugar
@@ -66,16 +75,22 @@ La lista muestra, por jugador, el estado del seguro y del carnet, y si está hab
 
 Un jugador está habilitado solo si tiene **seguro vigente y carnet activo**.
 
+<img src="capturas/06-admin-documentacion.png" alt="Documentación con alertas" width="260">
+
 ### 2.5 Recordatorio IA
 1. Elegí el motivo: cuotas impagas, seguro o carnet.
 2. La app lista los jugadores que tienen ese pendiente. Marcá a quiénes va dirigido.
 3. Tocá **Generar recordatorio**. Se redacta un mensaje con los datos de esos jugadores.
 4. Tocá **Compartir** para enviarlo por WhatsApp o correo.
 
+<img src="capturas/07-admin-recordatorio.png" alt="Recordatorio IA" width="260">
+
 ### 2.6 Panel web
 Desde una computadora se accede a las mismas funciones y además a **Usuarios**, donde se crean las
 cuentas de entrenadores y familias. Al crear una cuenta de familia hay que elegir a qué grupo
 familiar pertenece: eso define qué jugadores puede ver.
+
+<img src="capturas/08-web-usuarios.png" alt="Panel web: Usuarios" width="700">
 
 ---
 
@@ -86,6 +101,8 @@ Secciones: **Inicio · Asistencia · Partidos**. Solo ves las categorías que te
 ### 3.1 Inicio
 Tus categorías y los próximos partidos. En cada categoría: **Asistencia** y **Plantel**.
 
+<img src="capturas/09-entrenador-inicio.png" alt="Inicio del entrenador" width="260">
+
 ### 3.2 Tomar asistencia
 1. Elegí la categoría.
 2. La fecha es la de hoy; con las flechas podés ir a un día anterior.
@@ -95,12 +112,16 @@ Tus categorías y los próximos partidos. En cada categoría: **Asistencia** y *
 Si te equivocaste, volvé a esa fecha, corregí y guardá de nuevo. Debajo de cada nombre figura su
 porcentaje histórico de asistencia.
 
+<img src="capturas/10-entrenador-asistencia.png" alt="Tomar asistencia" width="260">
+
 ### 3.3 Partidos
 - **Programar:** **+ Nuevo**. Indicá categoría, rival, fecha, hora, si es local o visitante y si es de liga o amistoso.
 - **Cargar el resultado:** tocá el partido, ajustá los goles con **+** y **−** e indicá los goleadores.
 - Los jugadores **no habilitados** aparecen con un candado y no se pueden cargar como goleadores.
   Avisá a Administración para que regularice su seguro o carnet.
 - **Suspender:** dentro del partido, **Suspender partido**.
+
+<img src="capturas/11-entrenador-resultado.png" alt="Cargar resultado, con jugadores no habilitados" width="260">
 
 ---
 
@@ -114,10 +135,14 @@ Secciones: **Inicio · Cuenta · Partidos · Asistente**. Solo ves la informaci�
   del carnet y asistencia a los entrenamientos.
 - **Próximo partido.**
 
+<img src="capturas/12-familia-inicio.png" alt="Inicio de la familia" width="260">
+
 ### 4.2 Cuenta
 Las cuotas de cada hijo, mes por mes, con su estado y fecha de vencimiento o de pago. Si tenés más
 de un hijo en el club, cada cuota muestra el **10% de descuento por hermanos**.
 Los pagos se hacen en la Secretaría; la app es solo de consulta.
+
+<img src="capturas/13-familia-cuenta.png" alt="Estado de cuenta con descuento por hermanos" width="260">
 
 ### 4.3 Partidos
 Próximos partidos y resultados de las categorías de tus hijos, con los goleadores.
@@ -130,6 +155,8 @@ Escribí tu consulta o tocá una de las sugeridas:
 - ¿Cómo viene la asistencia?
 
 El asistente responde solo con los datos de tu familia.
+
+<img src="capturas/14-familia-asistente.png" alt="Asistente respondiendo una consulta" width="260">
 
 ---
 
