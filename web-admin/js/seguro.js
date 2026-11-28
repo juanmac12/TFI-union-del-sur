@@ -1,4 +1,4 @@
-async function renderSeguros() {
+async function renderSeguros(filtroInicial = '') {
   const area = document.getElementById('content-area');
   try {
     const [seguros, proxVencer] = await Promise.all([
@@ -6,40 +6,80 @@ async function renderSeguros() {
       apiFetch('/seguros?vencimientoProximo=true')
     ]);
 
+    const filtroValido = (filtroInicial === 'por_vencer' && proxVencer.length === 0) ? '' : filtroInicial;
+
     const alertHtml = proxVencer.length
-      ? `<div class="alert alert-warning">⚠️ <strong>${proxVencer.length}</strong> seguro(s) vencen en los próximos 15 días.</div>`
+      ? `<button type="button" id="btn-alerta-prox" class="alert alert-warning alert-action" aria-pressed="false">
+           <span class="alert-action-text"></span>
+           <span class="alert-action-cta"></span>
+         </button>`
       : '';
 
     area.innerHTML = `
       <div class="section-header">
-        <h2>Seguros (${seguros.length})</h2>
+        <h2 id="seg-heading">Seguros (${seguros.length})</h2>
         <button class="btn btn-primary" id="btn-nuevo-seguro">+ Nuevo seguro</button>
       </div>
       ${alertHtml}
+      <p id="seg-live-status" class="visually-hidden" aria-live="polite"></p>
       <div class="toolbar">
-        <select id="filtro-seg-estado">
+        <select id="filtro-seg-estado" aria-label="Filtrar seguros por estado">
           <option value="">Todos</option>
+          <option value="por_vencer">Por vencer (15 días)</option>
           <option value="vigente">Vigentes</option>
           <option value="vencido">Vencidos</option>
           <option value="pendiente">Pendientes</option>
         </select>
       </div>
       <div class="card">
-        <div class="table-wrap" id="seg-table">
-          ${renderTablasSeguros(seguros)}
-        </div>
+        <div class="table-wrap" id="seg-table"></div>
       </div>`;
 
-    document.getElementById('btn-nuevo-seguro').addEventListener('click', () => abrirModalSeguro());
-    document.getElementById('filtro-seg-estado').addEventListener('change', async (e) => {
-      const val = e.target.value;
-      const params = val ? `?estado=${val}` : '';
-      // Filter client-side for simplicity
-      const filtrados = val ? seguros.filter(s => s.estado === val) : seguros;
+    let filtroActual = filtroValido;
+    const selectEstado = document.getElementById('filtro-seg-estado');
+    const headingEl = document.getElementById('seg-heading');
+    const liveStatusEl = document.getElementById('seg-live-status');
+    const btnAlerta = document.getElementById('btn-alerta-prox');
+
+    function aplicarFiltro(val, anunciar = false) {
+      filtroActual = val;
+      const filtrados = val === 'por_vencer'
+        ? proxVencer
+        : val
+          ? seguros.filter(s => s.estado === val)
+          : seguros;
+
+      selectEstado.value = val;
       document.getElementById('seg-table').innerHTML = renderTablasSeguros(filtrados);
-      attachSeguroEvents();
-    });
-    attachSeguroEvents();
+      attachSeguroEvents(() => filtroActual);
+
+      headingEl.textContent = val
+        ? `Seguros (${filtrados.length} de ${seguros.length})`
+        : `Seguros (${seguros.length})`;
+
+      if (btnAlerta) {
+        const activo = val === 'por_vencer';
+        btnAlerta.setAttribute('aria-pressed', String(activo));
+        btnAlerta.querySelector('.alert-action-text').innerHTML = activo
+          ? `⚠️ Mostrando los <strong>${proxVencer.length}</strong> seguro(s) por vencer (próximos 15 días).`
+          : `⚠️ <strong>${proxVencer.length}</strong> seguro(s) vencen en los próximos 15 días.`;
+        btnAlerta.querySelector('.alert-action-cta').textContent = activo
+          ? 'Mostrar todos'
+          : 'Ver por vencer';
+      }
+
+      if (anunciar && liveStatusEl) {
+        liveStatusEl.textContent = `Mostrando ${filtrados.length} de ${seguros.length} seguros.`;
+      }
+    }
+
+    document.getElementById('btn-nuevo-seguro').addEventListener('click', () => abrirModalSeguro(null, filtroActual));
+    selectEstado.addEventListener('change', (e) => aplicarFiltro(e.target.value, true));
+    if (btnAlerta) {
+      btnAlerta.addEventListener('click', () => aplicarFiltro(filtroActual === 'por_vencer' ? '' : 'por_vencer', true));
+    }
+
+    aplicarFiltro(filtroValido, false);
   } catch (err) {
     area.innerHTML = `<div class="alert alert-warning">⚠️ ${err.message}</div>`;
   }
@@ -65,16 +105,16 @@ function renderTablasSeguros(seguros) {
   );
 }
 
-function attachSeguroEvents() {
+function attachSeguroEvents(getFiltro = () => '') {
   document.querySelectorAll('.btn-edit-seg').forEach(btn =>
     btn.addEventListener('click', () => abrirModalSeguro({
       id: btn.dataset.id, jugadorId: btn.dataset.jugador,
       numeroPoliza: btn.dataset.poliza,
       vigenteDesde: btn.dataset.desde, vigenteHasta: btn.dataset.hasta
-    })));
+    }, getFiltro())));
 }
 
-async function abrirModalSeguro(seg = null) {
+async function abrirModalSeguro(seg = null, filtroActivo = '') {
   let jugadores = [];
   try { const all = await apiFetch('/jugadores'); jugadores = all; } catch {}
   const jugOpts = jugadores.map(j => `<option value="${j.id}" ${seg?.jugadorId == j.id ? 'selected' : ''}>${j.apellido}, ${j.nombre}</option>`).join('');
@@ -110,7 +150,7 @@ async function abrirModalSeguro(seg = null) {
       else await apiFetch('/seguros', { method: 'POST', body: JSON.stringify(body) });
       showToast(seg ? 'Seguro actualizado' : 'Seguro creado');
       closeModal();
-      renderSeguros();
+      renderSeguros(filtroActivo);
     } catch (err) { showToast(err.message, 'error'); }
   });
 }

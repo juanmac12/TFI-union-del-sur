@@ -412,3 +412,51 @@ tbody tr:hover { background: #F8F6FB; }
 }
 .alert-warning { background: #fff3e0; color: #e67e22; border: 1px solid #ffe0b2; }
 .alert-info { background: #e3f2fd; color: #2980b9; border: 1px solid #bbdefb; }
+.alert-action {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  justify-content: space-between;
+  min-block-size: 44px;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.alert-warning.alert-action:hover {
+  background: #ffe8c2;
+  border-color: #f39c12;
+}
+.alert-warning.alert-action[aria-pressed="true"] {
+  background: #ffdfa8;
+  border-color: #d35400;
+  color: #9c4100;
+  box-shadow: 0 0 0 2px rgba(243, 156, 18, 0.25);
+}
+.alert-action:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.alert-action-cta {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(230, 126, 34, 0.14);
+  color: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.alert-warning.alert-action[aria-pressed="true"] .alert-action-cta {
+  background: #d35400;
+  color: #fff;
+}
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
