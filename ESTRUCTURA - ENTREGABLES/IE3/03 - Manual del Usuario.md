@@ -147,6 +147,8 @@ Los pagos se hacen en la Secretaría; la app es solo de consulta.
 ### 4.3 Partidos
 Próximos partidos y resultados de las categorías de tus hijos, con los goleadores.
 
+<img src="capturas/15-familia-partidos.png" alt="Partidos de la familia" width="260">
+
 ### 4.4 Asistente
 Escribí tu consulta o tocá una de las sugeridas:
 - ¿Estoy al día con la cuota?
