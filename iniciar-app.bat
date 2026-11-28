@@ -12,7 +12,8 @@ if errorlevel 1 (
 )
 echo [OK] MySQL 8.4 corriendo.
 
-set "WB=C:\Program Files\MySQL\MySQL Workbench 8.0 CE\MySQLWorkbench.exe"
+set "WB=%LOCALAPPDATA%\Programs\MySQL\MySQL Workbench\MySQL Workbench.exe"
+if not exist "%WB%" set "WB=C:\Program Files\MySQL\MySQL Workbench 8.0 CE\MySQLWorkbench.exe"
 if exist "%WB%" start "" "%WB%"
 
 curl -s -o nul http://localhost:5089/api/categorias
