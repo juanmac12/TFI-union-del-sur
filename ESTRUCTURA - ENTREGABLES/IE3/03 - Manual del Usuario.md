@@ -36,9 +36,6 @@ Tocando un indicador se abre la sección correspondiente. Los botones **Recordat
 
 ### 2.2 Jugadores
 - **Ver el padrón:** tocá una categoría. Podés buscar por nombre o DNI.
-
-  <img src="capturas/03-admin-jugadores.png" alt="Jugadores de una categoría" width="260">
-
 - **Nueva categoría:** botón **+ Nueva**. Indicá nombre, años de nacimiento, cuota mensual y entrenador.
 - **Editar una categoría:** ícono del lápiz. Desde ahí también se puede desactivar (solo si no tiene jugadores).
 - **Nuevo jugador:** dentro de la categoría, **+ Nuevo**. Completá nombre, apellido, DNI y fecha de nacimiento.
@@ -47,6 +44,9 @@ Tocando un indicador se abre la sección correspondiente. Los botones **Recordat
   - *Sin vínculo*;
   - *Es hermano de…*: buscá la familia que ya está cargada. Los dos pasan a tener 10% de descuento;
   - *Familia nueva*: cargá el nombre y el teléfono de la madre, padre o tutor.
+
+<img src="capturas/03-admin-jugadores.png" alt="Jugadores de una categoría" width="260">
+
 - **Ficha del jugador:** tocá un jugador para ver sus datos, si está habilitado para jugar, su
   documentación, asistencia, familia y cuotas. Desde ahí se puede **Editar** o **Dar de baja**.
 
