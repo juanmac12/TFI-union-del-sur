@@ -19,21 +19,24 @@ cómo venimos trabajando. Actualizarlo cuando cambie algo importante.
   las crea `InitDb.cs`, no EF Core con migraciones; el backend es **.NET 10**, no .NET 8.
 
 ## Estado (28/11, tarde)
-- PR #1 y PR #2 mergeados en `main`.
-- PR #3 `chore/mysql-local` abierto: MySQL 8.4 local (ver abajo) + este archivo actualizado.
+- PR #1, #2, #3 (MySQL 8.4) y #4 (asistencia y partidos, Escobar) mergeados en `main`.
+- PR #6 `chore/iniciar-app-y-der` abierto: `iniciar-app.bat`, arreglo del panel web, DER en DBML. Son commits
+  que se subieron a `chore/mysql-local` después de que se mergeó el #3 y quedaron afuera.
+- PR #5 `docs/tfi-ie3` abierto: README, IE3, `APP MOBILE/CLAUDE.md`, `init.sql`.
 - No hay Issues en el repo: los PRs no tienen `Closes #`.
-- **Próximo paso:** ramas de Cantero y Escobar, luego `feat/tfi-familia-ia` (con `App.js`) y por último `docs/tfi-ie3`.
+- **Próximo paso:** aprobar #5 y #6; rama de Cantero (`feat/tfi-cuotas-reportes`) y luego `feat/tfi-familia-ia` (con `App.js`).
 
 ## Reparto de ramas
 | Orden | Rama | Quién | Estado |
 |---|---|---|---|
 | 1 | `feat/tfi-base-roles` | Valussi | PR #1 mergeado |
 | 2 | `feat/tfi-jugadores-documentacion` | Valussi | PR #2 mergeado |
-| – | `chore/mysql-local` | Valussi | PR #3 abierto |
+| – | `chore/mysql-local` | Valussi | PR #3 mergeado |
+| – | `chore/iniciar-app-y-der` | Valussi | PR #6 abierto |
 | 2 | `feat/tfi-cuotas-reportes` | Cantero | pendiente |
-| 2 | `feat/tfi-asistencia-partidos` | Escobar | pendiente; sumar `web-admin/js/asistencia.js` |
+| 2 | `feat/tfi-asistencia-partidos` | Escobar | PR #4 mergeado |
 | 3 | `feat/tfi-familia-ia` | Escobar | pendiente; sumar `web-admin/js/ia.js`; lleva `mobile/App.js` (hasta que entre, la app no abre). **Sin** `ClaudeService.cs` (ya está en `main`) |
-| 4 | `docs/tfi-ie3` | los tres | pendiente: `README.md`, `iniciar-backend.ps1` (actualizar a MySQL 8.4), `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/` |
+| 4 | `docs/tfi-ie3` | Valussi (completan los tres) | PR #5 abierto: `README.md`, `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/IE3/`. Sin IE1/IE2 (DNI, firmas) ni `iniciar-backend.ps1` (reemplazado por `iniciar-app.bat`) |
 
 Archivos por rama (desde `TFI CLAUDE`):
 - **Cantero:** `CuotasController`, `ReportesController` · `screens/admin/PanelScreen`, `CuotasScreen`,
@@ -67,12 +70,20 @@ MySQL: login de admin OK, `/api/jugadores` (30) y `/api/categorias` (6) responde
   aceptar el permiso de administrador. Instala MySQL 8.4, crea el servicio y carga los datos.
 - **MySQL Workbench:** instalar **solo Workbench** (`winget install Oracle.MySQLWorkbench`).
   **No** instalar "MySQL Server" desde el *MySQL Installer*: mete otro servidor que choca en el puerto 3306.
-  Conexión: Hostname `127.0.0.1`, Port `3306`, Username `root`, sin contraseña.
-  Para el DER: *Database → Reverse Engineer* sobre `union_del_sur`.
+  (Pasó en la PC de Agustín el 28/11: el Installer creó el servicio `MySQL80`, apagó `MySQL84` y le puso
+  contraseña a root. Se arregló dejando `MySQL80` detenido y en Manual, y `MySQL84` en Automático.)
+  Conexión: Hostname `127.0.0.1`, Port `3306`, Username `root`, sin contraseña, Factor 1 = `password`.
+  Workbench 26 no dibuja diagramas: sirve para mostrar tablas y datos.
+- **DER para la exposición:** pegar `APP MOBILE/database/union_del_sur.dbml` en https://dbdiagram.io/d
+  (12 tablas reales, sacadas de MySQL). El PDF de maquetación es el diseño de la IE2 (20 tablas): no coincide con
+  la base implementada; las diferencias están en la IE3 (`02 - Diseño de la Base de Datos.md`).
+  Las relaciones son lógicas: en MySQL no hay `FOREIGN KEY` declaradas (las controla la API).
 - XAMPP: no iniciar su MySQL (usa el mismo puerto).
 - Rehacer la base desde cero: en Workbench `DROP DATABASE union_del_sur;` y volver a correr `instalar-mysql.ps1`.
 
 ## Cómo levantar la app (cada vez)
+**Doble clic en `iniciar-app.bat`** (raíz): verifica MySQL, abre Workbench, levanta el backend en otra ventana
+(no cerrarla mientras se usa la app) y, cuando responde, abre el panel web. A mano son estos pasos:
 1. **Base:** nada, ya está corriendo (`Get-Service MySQL84` → `Running`).
 2. **Backend:** `cd "APP MOBILE/backend"` → `dotnet run --launch-profile http`.
    Listo cuando dice `Now listening on: http://0.0.0.0:5089`. `http://localhost:5089/api/categorias` → 401 = anda.

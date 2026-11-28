@@ -11,23 +11,24 @@ const sectionTitles = {
   usuarios: 'Usuarios'
 };
 
+// typeof: si el .js de un módulo todavía no está (llega en otra rama), el panel sigue andando
 const sectionRenders = {
-  reportes: renderReportes,
-  categorias: renderCategorias,
-  jugadores: renderJugadores,
-  cuotas: renderCuotas,
-  seguros: renderSeguros,
-  carnets: renderCarnets,
-  asistencia: renderAsistencia,
-  partidos: renderPartidos,
-  ia: renderIA,
-  usuarios: renderUsuarios
+  reportes:   typeof renderReportes   === 'function' ? renderReportes   : null,
+  categorias: typeof renderCategorias === 'function' ? renderCategorias : null,
+  jugadores:  typeof renderJugadores  === 'function' ? renderJugadores  : null,
+  cuotas:     typeof renderCuotas     === 'function' ? renderCuotas     : null,
+  seguros:    typeof renderSeguros    === 'function' ? renderSeguros    : null,
+  carnets:    typeof renderCarnets    === 'function' ? renderCarnets    : null,
+  asistencia: typeof renderAsistencia === 'function' ? renderAsistencia : null,
+  partidos:   typeof renderPartidos   === 'function' ? renderPartidos   : null,
+  ia:         typeof renderIA         === 'function' ? renderIA         : null,
+  usuarios:   typeof renderUsuarios   === 'function' ? renderUsuarios   : null
 };
 
 let currentSection = 'reportes';
 
 function navigateTo(section) {
-  if (!sectionRenders[section]) return;
+  if (!(section in sectionRenders)) return;
   currentSection = section;
 
   document.querySelectorAll('.nav-item').forEach(a => {
@@ -35,8 +36,15 @@ function navigateTo(section) {
   });
 
   document.getElementById('topbar-title').textContent = sectionTitles[section] || section;
-  document.getElementById('content-area').innerHTML = '<div class="loading"><div class="spinner"></div> Cargando...</div>';
   closeModal();
+
+  if (!sectionRenders[section]) {
+    document.getElementById('content-area').innerHTML =
+      '<div class="card" style="padding:24px;">Este módulo todavía no está integrado en esta versión.</div>';
+    return;
+  }
+
+  document.getElementById('content-area').innerHTML = '<div class="loading"><div class="spinner"></div> Cargando...</div>';
   sectionRenders[section]();
 }
 
@@ -125,5 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Hash routing
   const hash = window.location.hash.replace('#', '');
-  navigateTo(sectionRenders[hash] ? hash : 'reportes');
+  const inicio = sectionRenders.reportes ? 'reportes' : 'categorias';
+  navigateTo(sectionRenders[hash] ? hash : inicio);
 });
