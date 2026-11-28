@@ -37,3 +37,9 @@ appsettings.Local.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Contextos - Faltantes ---
+CONTEXTO-TFI-equipo.md
+
+# --- Notas locales de Claude Code ---
+CLAUDE.md
