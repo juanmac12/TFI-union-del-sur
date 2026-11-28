@@ -69,8 +69,12 @@ MySQL: login de admin OK, `/api/jugadores` (30) y `/api/categorias` (6) responde
   **No** instalar "MySQL Server" desde el *MySQL Installer*: mete otro servidor que choca en el puerto 3306.
   (Pasó en la PC de Agustín el 28/11: el Installer creó el servicio `MySQL80`, apagó `MySQL84` y le puso
   contraseña a root. Se arregló dejando `MySQL80` detenido y en Manual, y `MySQL84` en Automático.)
-  Conexión: Hostname `127.0.0.1`, Port `3306`, Username `root`, sin contraseña.
-  Para el DER: *Database → Reverse Engineer* sobre `union_del_sur`.
+  Conexión: Hostname `127.0.0.1`, Port `3306`, Username `root`, sin contraseña, Factor 1 = `password`.
+  Workbench 26 no dibuja diagramas: sirve para mostrar tablas y datos.
+- **DER para la exposición:** pegar `APP MOBILE/database/union_del_sur.dbml` en https://dbdiagram.io/d
+  (12 tablas reales, sacadas de MySQL). El PDF de maquetación es el diseño de la IE2 (20 tablas): no coincide con
+  la base implementada; las diferencias están en la IE3 (`02 - Diseño de la Base de Datos.md`).
+  Las relaciones son lógicas: en MySQL no hay `FOREIGN KEY` declaradas (las controla la API).
 - XAMPP: no iniciar su MySQL (usa el mismo puerto).
 - Rehacer la base desde cero: en Workbench `DROP DATABASE union_del_sur;` y volver a correr `instalar-mysql.ps1`.
 

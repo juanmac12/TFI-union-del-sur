@@ -1,0 +1,202 @@
+// DER de la base real (MySQL 8.4, base union_del_sur), sacado de information_schema el 28/11/2026.
+// Para verlo: entrar a https://dbdiagram.io/d , borrar el ejemplo y pegar todo este archivo.
+// Exportar: botón "Export" -> PNG o PDF.
+//
+// Nota: las relaciones (Ref) son las lógicas que usa el backend. En MySQL no están declaradas
+// como FOREIGN KEY: la integridad la controla la API.
+
+Project union_del_sur {
+  database_type: 'MySQL'
+  Note: 'Sistema de gestión integral — Fundación Unión del Sur'
+}
+
+Enum rol_usuario {
+  admin
+  entrenador
+  familia
+}
+
+Enum estado_cuota {
+  pendiente
+  pagada
+  vencida
+}
+
+Enum estado_seguro {
+  vigente
+  vencido
+  pendiente
+}
+
+Enum estado_carnet {
+  activo
+  vencido
+  pendiente [note: 'en trámite']
+}
+
+Enum lugar_partido {
+  local
+  visitante
+}
+
+Enum tipo_partido {
+  liga
+  amistoso
+}
+
+Enum estado_partido {
+  programado
+  jugado
+  suspendido
+}
+
+Table usuarios {
+  id int [pk, increment]
+  nombre varchar(200) [not null]
+  email varchar(200) [not null, unique]
+  password_hash varchar(255) [not null]
+  rol rol_usuario [not null, default: 'familia']
+  grupo_familiar_id int [null, note: 'solo para rol familia']
+  activo "tinyint(1)" [not null, default: 1]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table grupos_familiares {
+  id int [pk, increment]
+  nombre_contacto varchar(200) [not null]
+  telefono varchar(50)
+  email varchar(200)
+  activo "tinyint(1)" [not null, default: 1]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Los jugadores del mismo grupo son hermanos (descuento del 10%)'
+}
+
+Table categorias {
+  id int [pk, increment]
+  nombre varchar(100) [not null]
+  anio_nacimiento_desde int [not null]
+  anio_nacimiento_hasta int [not null]
+  entrenador_id int [null]
+  monto_cuota "decimal(10,2)" [not null, default: 15000.00]
+  activo "tinyint(1)" [not null, default: 1]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table jugadores {
+  id int [pk, increment]
+  nombre varchar(100) [not null]
+  apellido varchar(100) [not null]
+  dni varchar(20) [not null, unique]
+  fecha_nacimiento date [not null]
+  categoria_id int [not null]
+  grupo_familiar_id int [null]
+  activo "tinyint(1)" [not null, default: 1]
+  fecha_alta datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table cuotas {
+  id int [pk, increment]
+  jugador_id int [not null]
+  periodo_mes tinyint [not null]
+  periodo_anio smallint [not null]
+  monto "decimal(10,2)" [not null]
+  descuento_hermanos "decimal(10,2)" [not null, default: 0]
+  estado estado_cuota [not null, default: 'pendiente']
+  fecha_vencimiento date [not null]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+
+  Indexes {
+    (jugador_id, periodo_mes, periodo_anio) [unique, name: 'uq_cuota_jugador_periodo']
+  }
+}
+
+Table pagos {
+  id int [pk, increment]
+  cuota_id int [not null]
+  monto_pagado "decimal(10,2)" [not null]
+  fecha_pago datetime [not null, default: `CURRENT_TIMESTAMP`]
+  metodo_pago varchar(50) [not null, default: 'Efectivo']
+  registrado_por_id int [null]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table seguros {
+  id int [pk, increment]
+  jugador_id int [not null]
+  numero_poliza varchar(100) [not null]
+  vigente_desde date [not null]
+  vigente_hasta date [not null]
+  estado estado_seguro [not null, default: 'vigente']
+}
+
+Table carnets_liga {
+  id int [pk, increment]
+  jugador_id int [not null]
+  numero_carnet varchar(100) [not null]
+  temporada varchar(20) [not null]
+  estado estado_carnet [not null, default: 'pendiente']
+  fecha_emision date
+  fecha_vencimiento date
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table asistencias {
+  id int [pk, increment]
+  jugador_id int [not null]
+  categoria_id int [not null]
+  fecha date [not null]
+  presente "tinyint(1)" [not null, default: 0]
+  observaciones varchar(500)
+
+  Indexes {
+    (jugador_id, fecha) [unique, name: 'uq_asistencia']
+  }
+}
+
+Table partidos {
+  id int [pk, increment]
+  categoria_id int [not null]
+  rival varchar(200) [not null]
+  fecha date [not null]
+  hora varchar(10) [not null]
+  lugar lugar_partido [not null, default: 'local']
+  tipo tipo_partido [not null, default: 'liga']
+  resultado_local int [null]
+  resultado_visitante int [null]
+  estado estado_partido [not null, default: 'programado']
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table goleadores {
+  id int [pk, increment]
+  partido_id int [not null]
+  jugador_id int [not null]
+  cantidad int [not null, default: 1]
+}
+
+Table recordatorios {
+  id int [pk, increment]
+  tipo varchar(20) [not null]
+  jugadores varchar(500) [not null, note: 'ids de los jugadores incluidos']
+  texto text [not null]
+  generado_por_ia "tinyint(1)" [not null, default: 0]
+  usuario_id int [null]
+  created_at datetime [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+// Relaciones (muchos > uno)
+Ref: usuarios.grupo_familiar_id > grupos_familiares.id
+Ref: jugadores.grupo_familiar_id > grupos_familiares.id
+Ref: categorias.entrenador_id > usuarios.id
+Ref: jugadores.categoria_id > categorias.id
+Ref: cuotas.jugador_id > jugadores.id
+Ref: pagos.cuota_id > cuotas.id
+Ref: pagos.registrado_por_id > usuarios.id
+Ref: seguros.jugador_id > jugadores.id
+Ref: carnets_liga.jugador_id > jugadores.id
+Ref: asistencias.jugador_id > jugadores.id
+Ref: asistencias.categoria_id > categorias.id
+Ref: partidos.categoria_id > categorias.id
+Ref: goleadores.partido_id > partidos.id
+Ref: goleadores.jugador_id > jugadores.id
+Ref: recordatorios.usuario_id > usuarios.id
