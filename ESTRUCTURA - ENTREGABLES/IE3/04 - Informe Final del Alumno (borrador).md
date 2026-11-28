@@ -13,7 +13,7 @@
 | Carrera / Materia | TUP — Trabajo Final Integrador — UTN FRRe — 2026 |
 | Docente | Ing. Carolina Ileana Vargas |
 | Alumno | [Apellido y nombre — Legajo] |
-| Equipo | Cantero Juan Manuel (30.331) · Valussi Agustín (30.353) · Escobar Alabert Lucas (30.379) |
+| Equipo | Cantero Juan Manuel · Valussi Agustín · Escobar Alabert Lucas |
 | Organización | Fundación Unión del Sur — Resistencia, Chaco |
 | Tutor de la organización | [Nombre y cargo] |
 | Período | [fecha de inicio] a [fecha de fin] |
@@ -81,8 +81,8 @@ HTTP en la app. [Revisar contra lo declarado en el Plan: Repository y Observer n
 
 - **Metodología:** Scrum, 6 sprints. [fechas y qué se entregó en cada uno]
 - **Jira:** [enlace al tablero y captura del backlog]
-- **GitHub:** https://github.com/AgusValussi10/TP_FACULTAD (carpeta `4TO CUATRIMESTRE/TFI`).
-  [capturas del historial de commits, de las ramas y de los Issues]
+- **GitHub:** https://github.com/juanmac12/TFI-union-del-sur (un PR por rama, aprobado por otro integrante;
+  registro de incidencias en los Issues #7 a #21). [capturas del historial de commits, de las ramas y de los Issues]
 - **Diagramas de Gantt y Pert:** [adjuntar los del Plan de Trabajo, actualizados]
 
 ## 8. Pruebas
