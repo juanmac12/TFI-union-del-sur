@@ -55,7 +55,7 @@ para que el issue se cierre solo al mergear.
 | 2 | `feat/tfi-cuotas-reportes` | Cantero | pendiente |
 | 2 | `feat/tfi-asistencia-partidos` | Escobar | PR #4 mergeado |
 | 3 | `feat/tfi-familia-ia` | Escobar | pendiente; sumar `web-admin/js/ia.js`; lleva `mobile/App.js` (hasta que entre, la app no abre). **Sin** `ClaudeService.cs` (ya está en `main`) |
-| 4 | `docs/tfi-ie3` | Valussi (completan los tres) | PR #5 mergeado: `README.md`, `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/IE3/`. Sin IE1/IE2 (DNI, firmas) ni `iniciar-backend.ps1` (reemplazado por `iniciar-app.bat`) |
+| 4 | `docs/tfi-ie3` | Valussi (completan los tres) | PR #5 mergeado: `README.md`, `APP MOBILE/CLAUDE.md`, `database/init.sql`. La IE3 se sacó del repo el 28/11 (se entrega por fuera en PDF). Sin IE1/IE2 (DNI, firmas) ni `iniciar-backend.ps1` (reemplazado por `iniciar-app.bat`) |
 
 Archivos por rama (desde `TFI CLAUDE`):
 - **Cantero:** `CuotasController`, `ReportesController` · `screens/admin/PanelScreen`, `CuotasScreen`,
@@ -95,7 +95,7 @@ MySQL: login de admin OK, `/api/jugadores` (30) y `/api/categorias` (6) responde
   Workbench 26 no dibuja diagramas: sirve para mostrar tablas y datos.
 - **DER para la exposición:** pegar `APP MOBILE/database/union_del_sur.dbml` en https://dbdiagram.io/d
   (12 tablas reales, sacadas de MySQL). El PDF de maquetación es el diseño de la IE2 (20 tablas): no coincide con
-  la base implementada; las diferencias están en la IE3 (`02 - Diseño de la Base de Datos.md`).
+  la base implementada; las diferencias están en el PDF "Documentación técnica" (fuera del repo).
   Las relaciones son lógicas: en MySQL no hay `FOREIGN KEY` declaradas (las controla la API).
 - XAMPP: no iniciar su MySQL (usa el mismo puerto).
 - Rehacer la base desde cero: en Workbench `DROP DATABASE union_del_sur;` y volver a correr `instalar-mysql.ps1`.
@@ -120,6 +120,12 @@ MySQL: login de admin OK, `/api/jugadores` (30) y `/api/categorias` (6) responde
   (Los 3 commits del PR #1 tienen el `Co-Authored-By`: quedan así, no se reescribe `main`.)
 - Antes de commitear: `dotnet build` en `APP MOBILE/backend` y `git status` para ver que no entre nada ajeno.
 - Nunca subir una API key real (`"ApiKey": ""`) ni `bin/`, `obj/`, `node_modules/`.
+
+## Entregables IE3 (fuera del repo)
+Los documentos de la IE3 no van en el repo: se entregan por fuera y se muestran en la exposición en PDF.
+- `Documentacion-Tecnica-Union-del-Sur.pdf`: Lista de Requerimientos (app completa) + Diseño de la BD con DER + Maquetación.
+- `Manual-del-Usuario-Union-del-Sur.pdf`, `Infografia-TFI-Union-del-Sur.pdf`, Informe Final del Alumno (uno por alumno) e Informe del Tutor.
+- Los fuentes (Markdown y capturas) están en la PC de Agustín, carpeta `Entregables IE3` del escritorio.
 
 ## Repo viejo (TP_FACULTAD), por si acaso
 - Se aflojó el ruleset "Proteger-Main": solo PR con 1 aprobación, sin checks obligatorios.

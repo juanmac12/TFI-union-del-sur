@@ -16,8 +16,6 @@ APP MOBILE/
   database/    union_del_sur.sql (base con datos de prueba) · union_del_sur.dbml (DER)
                init.sql (esquema documentado, con las claves foráneas)
 web-admin/     Panel web de Administración · HTML + CSS + JS
-ESTRUCTURA - ENTREGABLES/
-  IE3/         Documentación de la entrega final
 instalar-mysql.ps1   Instala MySQL 8.4 y carga la base (una vez por PC)
 iniciar-app.bat      Levanta todo con doble clic
 ```
