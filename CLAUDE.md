@@ -1,35 +1,39 @@
-# TFI Unión del Sur — notas locales (no se sube al repo)
+# TFI Unión del Sur — contexto del equipo
 
 Equipo: Cantero Juan Manuel · Valussi Agustín · Escobar Alabert Lucas. **Exposición: lunes 30/11/2026.**
+
+Este archivo está en el repo para que los tres (y Claude Code, que lo lee al abrir el proyecto) vean
+cómo venimos trabajando. Actualizarlo cuando cambie algo importante.
 
 ## Contexto
 - El TFI se mudó a este repo (`juanmac12/TFI-union-del-sur`) el 28/11/2026. Antes estaba en
   `AgusValussi10/TP_FACULTAD` → `4TO CUATRIMESTRE/TFI/`, que quedó desactualizado (último commit del 04/11).
-- El código completo sale de la copia de trabajo `C:\Users\agusv\OneDrive\Desktop\TFI CLAUDE`
-  (21 pantallas, 3 roles, IE3 redactada). Su `ESTADO-Y-PLAN.md` tiene el estado detallado.
+- El código completo sale de la copia de trabajo de Agustín (`C:\Users\agusv\OneDrive\Desktop\TFI CLAUDE`:
+  21 pantallas, 3 roles, IE3 redactada). Su `ESTADO-Y-PLAN.md` tiene el estado detallado.
 - Acá el proyecto va en la **raíz** (`APP MOBILE/`, `web-admin/`), sin el prefijo `4TO CUATRIMESTRE/TFI/`.
   Se copia cada archivo desde `TFI CLAUDE` a la misma ruta.
 - Plan de cierre (sáb 28 y dom 29/11): doc "TFI Unión del Sur — Plan de cierre"
   https://claude.ai/artifact/57X6vLDUc6fYfG6jfgZaQH (sus rutas todavía dicen `4TO CUATRIMESTRE/TFI/`).
+- Plan de trabajo original (PDF, no se sube): MySQL, .NET, React Native + Expo, JWT, IA para familias.
+  Diferencias con el código real que conviene saber explicar: usamos **Dapper** (SQL a mano) y las tablas
+  las crea `InitDb.cs`, no EF Core con migraciones; el backend es **.NET 10**, no .NET 8.
 
 ## Estado (28/11, tarde)
-- Rama local actual: `main` (al día). Única modificación local: `.gitignore` con la línea del PDF del plan (sin commitear).
 - PR #1 y PR #2 mergeados en `main`.
-- PR #3 `chore/mysql-local` abierto (MySQL 8.4 + `instalar-mysql.ps1` + dump + `appsettings.json` con `uds_app`).
-  **Hasta que se mergee, en `main` el backend apunta a root sin contraseña y no conecta**: para probar, usar la rama `chore/mysql-local`.
+- PR #3 `chore/mysql-local` abierto: MySQL 8.4 local (ver abajo) + este archivo actualizado.
 - No hay Issues en el repo: los PRs no tienen `Closes #`.
-- **Próximo paso:** cuando se mergee el #2 → `git switch main` + `git pull`. Después, ramas de Cantero
-  y Escobar, luego `feat/tfi-familia-ia` (con `App.js`) y por último `docs/tfi-ie3`.
+- **Próximo paso:** ramas de Cantero y Escobar, luego `feat/tfi-familia-ia` (con `App.js`) y por último `docs/tfi-ie3`.
 
 ## Reparto de ramas
 | Orden | Rama | Quién | Estado |
 |---|---|---|---|
 | 1 | `feat/tfi-base-roles` | Valussi | PR #1 mergeado |
-| 2 | `feat/tfi-jugadores-documentacion` | Valussi | PR #2 abierto |
+| 2 | `feat/tfi-jugadores-documentacion` | Valussi | PR #2 mergeado |
+| – | `chore/mysql-local` | Valussi | PR #3 abierto |
 | 2 | `feat/tfi-cuotas-reportes` | Cantero | pendiente |
 | 2 | `feat/tfi-asistencia-partidos` | Escobar | pendiente; sumar `web-admin/js/asistencia.js` |
 | 3 | `feat/tfi-familia-ia` | Escobar | pendiente; sumar `web-admin/js/ia.js`; lleva `mobile/App.js` (hasta que entre, la app no abre). **Sin** `ClaudeService.cs` (ya está en `main`) |
-| 4 | `docs/tfi-ie3` | los tres | pendiente: `README.md`, `iniciar-backend.ps1`, `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/` |
+| 4 | `docs/tfi-ie3` | los tres | pendiente: `README.md`, `iniciar-backend.ps1` (actualizar a MySQL 8.4), `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/` |
 
 Archivos por rama (desde `TFI CLAUDE`):
 - **Cantero:** `CuotasController`, `ReportesController` · `screens/admin/PanelScreen`, `CuotasScreen`,
@@ -41,36 +45,52 @@ Archivos por rama (desde `TFI CLAUDE`):
   `web-admin/js/ia.js` · `mobile/App.js`.
 
 ## Qué se hizo el 28/11
-**Rama 1 (PR #1, mergeado):** 3 commits (backend, mobile, web-admin) con la fila 1 del Reparto, más archivos
-de proyecto que no estaban en ninguna fila (`.csproj`, `.http`, `Properties/`, `appsettings.Development.json`,
+**Rama 1 (PR #1):** 3 commits (backend, mobile, web-admin) con la fila 1 del Reparto, más archivos de proyecto
+que no estaban en ninguna fila (`.csproj`, `.http`, `Properties/`, `appsettings.Development.json`,
 `backend/.gitignore`, `mobile/.gitignore`, `index.js`, `assets/`, logos). `Services/ClaudeService.cs` pasó
 a esta rama porque `Program.cs` lo registra y sin él no compila.
 
-**Rama 2 (PR #2, abierto):** 4 commits sin coautor: `chore` del `.gitignore` (ignora `CLAUDE.md` y
-`CONTEXTO-TFI-equipo.md`), backend (5 controllers: Categorias, Jugadores, Seguro, Carnet, Documentacion),
-mobile (7 pantallas en `screens/admin/`) y web (`categorias.js`, `jugadores.js`, `seguro.js`, `carnets.js`;
-los tres últimos no estaban en ninguna fila).
+**Rama 2 (PR #2):** backend (5 controllers: Categorias, Jugadores, Seguro, Carnet, Documentacion),
+mobile (7 pantallas en `screens/admin/`) y web (`categorias.js`, `jugadores.js`, `seguro.js`, `carnets.js`).
 
-En las dos: `dotnet build` sin errores. **No se levantó el backend ni se probó nada en ejecución.**
+**MySQL (PR #3):** se dejó XAMPP y se pasó a MySQL 8.4 como servicio de Windows. Backend probado contra
+MySQL: login de admin OK, `/api/jugadores` (30) y `/api/categorias` (6) responden.
 
-## Repo viejo (TP_FACULTAD), por si acaso
-- Se aflojó el ruleset "Proteger-Main": solo PR con 1 aprobación, sin checks obligatorios.
-- Se deshabilitó el workflow "CI Educar para Transformar" (era de Metodología, ya aprobada).
+## Base de datos: MySQL 8.4, sin XAMPP (igual en las tres PCs)
+- Servicio de Windows **`MySQL84`**, inicio automático: arranca solo al prender la PC, no hay que abrir nada.
+  Puerto `3306`, solo acepta conexiones de la misma PC (`127.0.0.1`).
+- Usuario **`root` sin contraseña**. Lo usan el backend (`appsettings.json`) y MySQL Workbench.
+- Base `union_del_sur`. Datos de prueba en `APP MOBILE/database/union_del_sur.sql`
+  (copiados de XAMPP el 28/11: 5 usuarios, 6 categorías, 30 jugadores, cuotas, pagos, seguros, carnets,
+  asistencias, partidos).
+- **Instalar en otra PC (una sola vez):** clic derecho en `instalar-mysql.ps1` → *Ejecutar con PowerShell* →
+  aceptar el permiso de administrador. Instala MySQL 8.4, crea el servicio y carga los datos.
+- **MySQL Workbench:** instalar **solo Workbench** (`winget install Oracle.MySQLWorkbench`).
+  **No** instalar "MySQL Server" desde el *MySQL Installer*: mete otro servidor que choca en el puerto 3306.
+  Conexión: Hostname `127.0.0.1`, Port `3306`, Username `root`, sin contraseña.
+  Para el DER: *Database → Reverse Engineer* sobre `union_del_sur`.
+- XAMPP: no iniciar su MySQL (usa el mismo puerto).
+- Rehacer la base desde cero: en Workbench `DROP DATABASE union_del_sur;` y volver a correr `instalar-mysql.ps1`.
+
+## Cómo levantar la app (cada vez)
+1. **Base:** nada, ya está corriendo (`Get-Service MySQL84` → `Running`).
+2. **Backend:** `cd "APP MOBILE/backend"` → `dotnet run --launch-profile http`.
+   Listo cuando dice `Now listening on: http://0.0.0.0:5089`. `http://localhost:5089/api/categorias` → 401 = anda.
+3. **Panel web:** abrir `web-admin/login.html` en el navegador.
+4. **App celular:** `cd "APP MOBILE/mobile"` → `npm install` (la primera vez) → `npx expo start --clear`,
+   QR con Expo Go (mismo WiFi), en el Login tocar «Servidor» → `http://<IP de la PC>:5089`.
+   Hasta que entre `feat/tfi-familia-ia` falta `App.js` y la app no abre.
+- Cuentas demo (contraseña `Admin123!`): `admin@uniondelsur.com`, `lucas@uniondelsur.com`,
+  `carlos@uniondelsur.com` (entrenadores), `juan@mail.com`, `laura@mail.com` (familias).
 
 ## Reglas
 - Un PR por rama, aprobado por otro integrante. Cada uno commitea con su cuenta.
 - **Commits siempre sin coautor:** nada de `Co-Authored-By` ni "Generated with Claude Code" en commits o PRs.
-  El autor es solo el perfil de git de quien está trabajando (Agustín u otro integrante).
-  (Los 3 commits del PR #1 ya mergeados tienen el `Co-Authored-By`: quedan así, no se reescribe `main`.)
+  El autor es solo el perfil de git de quien está trabajando.
+  (Los 3 commits del PR #1 tienen el `Co-Authored-By`: quedan así, no se reescribe `main`.)
 - Antes de commitear: `dotnet build` en `APP MOBILE/backend` y `git status` para ver que no entre nada ajeno.
 - Nunca subir una API key real (`"ApiKey": ""`) ni `bin/`, `obj/`, `node_modules/`.
-- Levantar todo: ver `README.md` e `iniciar-backend.ps1` en `TFI CLAUDE` (van en la rama `docs/tfi-ie3`).
 
-## Base de datos (desde el 28/11): MySQL 8.4, sin XAMPP
-- Servicio de Windows `MySQL84`, inicio automático, solo escucha en `127.0.0.1:3306`.
-  Config: `C:\ProgramData\MySQL\MySQL Server 8.4\my.ini` · binarios: `C:\Program Files\MySQL\MySQL Server 8.4\bin`.
-- **root / `union`** (solo esta PC; no va al repo; cada integrante elige la suya).
-- App: **`uds_app` / `UnionDelSur_App_2026`**, permisos solo sobre `union_del_sur` (esta sí va en `appsettings.json`).
-- Datos copiados de XAMPP (MariaDB 10.11) el 28/11. Dump: `APP MOBILE/database/union_del_sur.sql`.
-- `instalar-mysql.ps1` (raíz): instala/configura todo en otra PC. Va en `docs/tfi-ie3` con el dump.
-- XAMPP: no iniciar su MySQL (choca en el 3306).
+## Repo viejo (TP_FACULTAD), por si acaso
+- Se aflojó el ruleset "Proteger-Main": solo PR con 1 aprobación, sin checks obligatorios.
+- Se deshabilitó el workflow "CI Educar para Transformar" (era de Metodología, ya aprobada).
