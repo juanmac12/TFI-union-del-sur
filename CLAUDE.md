@@ -19,12 +19,31 @@ cómo venimos trabajando. Actualizarlo cuando cambie algo importante.
   las crea `InitDb.cs`, no EF Core con migraciones; el backend es **.NET 10**, no .NET 8.
 
 ## Estado (28/11, tarde)
-- PR #1, #2, #3 (MySQL 8.4) y #4 (asistencia y partidos, Escobar) mergeados en `main`.
-- PR #6 `chore/iniciar-app-y-der` abierto: `iniciar-app.bat`, arreglo del panel web, DER en DBML. Son commits
-  que se subieron a `chore/mysql-local` después de que se mergeó el #3 y quedaron afuera.
-- PR #5 `docs/tfi-ie3` abierto: README, IE3, `APP MOBILE/CLAUDE.md`, `init.sql`.
-- No hay Issues en el repo: los PRs no tienen `Closes #`.
-- **Próximo paso:** aprobar #5 y #6; rama de Cantero (`feat/tfi-cuotas-reportes`) y luego `feat/tfi-familia-ia` (con `App.js`).
+- PR #1 a #6 mergeados en `main`: base y roles, jugadores y documentación, MySQL 8.4, asistencia y partidos
+  (Escobar), IE3 y `iniciar-app.bat`.
+- **Próximo paso:** rama de Cantero (`feat/tfi-cuotas-reportes`) y luego `feat/tfi-familia-ia` (con `App.js`).
+
+## Issues (registro de incidencias)
+Uno por módulo. Los hechos se cerraron con su PR. **En cada PR nuevo poner `Closes #N`** en la descripción
+para que el issue se cierre solo al mergear.
+
+| Issue | Módulo | Quién | Estado |
+|---|---|---|---|
+| #7 | Base: autenticación JWT y roles | Valussi | cerrado (#1) |
+| #8 | Categorías | Valussi | cerrado (#2) |
+| #9 | HU1 · Jugadores y hermanos | Valussi | cerrado (#2) |
+| #10 | HU4 · Seguro y alertas | Valussi | cerrado (#2) |
+| #11 | Carnet de liga | Valussi | cerrado (#2) |
+| #12 | Documentación y habilitación | Valussi | cerrado (#2) |
+| #13 | MySQL 8.4 | Valussi | cerrado (#3 y #6) |
+| #14 | HU3 · Asistencia | Escobar | cerrado (#4) |
+| #15 | Partidos y resultados | Escobar | cerrado (#4) |
+| #16 | HU2 · Cuotas, pagos y descuento por hermanos | Cantero | abierto → `Closes #16` en `feat/tfi-cuotas-reportes` |
+| #17 | Panel de reportes | Cantero | abierto → `Closes #17` en `feat/tfi-cuotas-reportes` |
+| #18 | Portal de la familia | Escobar | abierto → `Closes #18` en `feat/tfi-familia-ia` |
+| #19 | OE3 · Asistente IA y recordatorio IA | Escobar | abierto → `Closes #19` en `feat/tfi-familia-ia` |
+| #20 | Integración app móvil y prueba en teléfono | Escobar | abierto → `Closes #20` cuando se pruebe en el teléfono |
+| #21 | Documentación IE3 (informes, capturas, video) | los tres | abierto → se cierra a mano cuando esté todo |
 
 ## Reparto de ramas
 | Orden | Rama | Quién | Estado |
@@ -32,11 +51,11 @@ cómo venimos trabajando. Actualizarlo cuando cambie algo importante.
 | 1 | `feat/tfi-base-roles` | Valussi | PR #1 mergeado |
 | 2 | `feat/tfi-jugadores-documentacion` | Valussi | PR #2 mergeado |
 | – | `chore/mysql-local` | Valussi | PR #3 mergeado |
-| – | `chore/iniciar-app-y-der` | Valussi | PR #6 abierto |
+| – | `chore/iniciar-app-y-der` | Valussi | PR #6 mergeado |
 | 2 | `feat/tfi-cuotas-reportes` | Cantero | pendiente |
 | 2 | `feat/tfi-asistencia-partidos` | Escobar | PR #4 mergeado |
 | 3 | `feat/tfi-familia-ia` | Escobar | pendiente; sumar `web-admin/js/ia.js`; lleva `mobile/App.js` (hasta que entre, la app no abre). **Sin** `ClaudeService.cs` (ya está en `main`) |
-| 4 | `docs/tfi-ie3` | Valussi (completan los tres) | PR #5 abierto: `README.md`, `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/IE3/`. Sin IE1/IE2 (DNI, firmas) ni `iniciar-backend.ps1` (reemplazado por `iniciar-app.bat`) |
+| 4 | `docs/tfi-ie3` | Valussi (completan los tres) | PR #5 mergeado: `README.md`, `APP MOBILE/CLAUDE.md`, `database/init.sql`, `ESTRUCTURA - ENTREGABLES/IE3/`. Sin IE1/IE2 (DNI, firmas) ni `iniciar-backend.ps1` (reemplazado por `iniciar-app.bat`) |
 
 Archivos por rama (desde `TFI CLAUDE`):
 - **Cantero:** `CuotasController`, `ReportesController` · `screens/admin/PanelScreen`, `CuotasScreen`,
