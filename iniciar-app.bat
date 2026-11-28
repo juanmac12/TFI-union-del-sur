@@ -15,6 +15,15 @@ echo [OK] MySQL 8.4 corriendo.
 set "WB=C:\Program Files\MySQL\MySQL Workbench 8.0 CE\MySQLWorkbench.exe"
 if exist "%WB%" start "" "%WB%"
 
+curl -s -o nul http://localhost:5089/api/categorias
+if not errorlevel 1 (
+    echo [OK] El backend ya estaba corriendo.
+    goto listo
+)
+
+REM Si quedo un backend colgado de antes, traba la compilaci?n: se cierra.
+taskkill /im UnionDelSur.API.exe /f >nul 2>&1
+
 echo Levantando el backend (se abre otra ventana; no la cierres mientras uses la app)...
 start "Backend Union del Sur" cmd /k "cd /d "%~dp0APP MOBILE\backend" && dotnet run --launch-profile http"
 
@@ -24,6 +33,7 @@ ping -n 3 127.0.0.1 >nul
 curl -s -o nul http://localhost:5089/api/categorias
 if errorlevel 1 goto esperar
 
+:listo
 echo [OK] Backend listo. Abriendo el panel web...
 start "" "%~dp0web-admin\login.html"
 echo.
