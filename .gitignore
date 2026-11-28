@@ -1,0 +1,39 @@
+# --- .NET (backend) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# --- Node / Expo (mobile) ---
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.tsbuildinfo
+/APP MOBILE/mobile/ios
+/APP MOBILE/mobile/android
+
+# --- Secretos y entorno local ---
+.env
+.env*.local
+appsettings.Local.json
+*.pem
+*.key
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+
+# --- Herramientas / SO ---
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
