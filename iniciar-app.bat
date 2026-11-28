@@ -21,7 +21,7 @@ if not errorlevel 1 (
     goto listo
 )
 
-REM Si quedo un backend colgado de antes, traba la compilaci?n: se cierra.
+REM Si quedo un backend colgado de antes, traba la compilacion: se cierra.
 taskkill /im UnionDelSur.API.exe /f >nul 2>&1
 
 echo Levantando el backend (se abre otra ventana; no la cierres mientras uses la app)...
