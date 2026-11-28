@@ -20,7 +20,7 @@ cómo venimos trabajando. Actualizarlo cuando cambie algo importante.
 
 ## Estado (28/11, tarde)
 - PR #1 y PR #2 mergeados en `main`.
-- PR #3 `chore/mysql-local` abierto: MySQL 8.4 local (ver abajo) + este archivo actualizado.
+- PR #3 `chore/mysql-local` abierto: MySQL 8.4 local (ver abajo) + `iniciar-app.bat` + este archivo actualizado.
 - No hay Issues en el repo: los PRs no tienen `Closes #`.
 - **Próximo paso:** ramas de Cantero y Escobar, luego `feat/tfi-familia-ia` (con `App.js`) y por último `docs/tfi-ie3`.
 
@@ -67,12 +67,16 @@ MySQL: login de admin OK, `/api/jugadores` (30) y `/api/categorias` (6) responde
   aceptar el permiso de administrador. Instala MySQL 8.4, crea el servicio y carga los datos.
 - **MySQL Workbench:** instalar **solo Workbench** (`winget install Oracle.MySQLWorkbench`).
   **No** instalar "MySQL Server" desde el *MySQL Installer*: mete otro servidor que choca en el puerto 3306.
+  (Pasó en la PC de Agustín el 28/11: el Installer creó el servicio `MySQL80`, apagó `MySQL84` y le puso
+  contraseña a root. Se arregló dejando `MySQL80` detenido y en Manual, y `MySQL84` en Automático.)
   Conexión: Hostname `127.0.0.1`, Port `3306`, Username `root`, sin contraseña.
   Para el DER: *Database → Reverse Engineer* sobre `union_del_sur`.
 - XAMPP: no iniciar su MySQL (usa el mismo puerto).
 - Rehacer la base desde cero: en Workbench `DROP DATABASE union_del_sur;` y volver a correr `instalar-mysql.ps1`.
 
 ## Cómo levantar la app (cada vez)
+**Doble clic en `iniciar-app.bat`** (raíz): verifica MySQL, abre Workbench, levanta el backend en otra ventana
+(no cerrarla mientras se usa la app) y, cuando responde, abre el panel web. A mano son estos pasos:
 1. **Base:** nada, ya está corriendo (`Get-Service MySQL84` → `Running`).
 2. **Backend:** `cd "APP MOBILE/backend"` → `dotnet run --launch-profile http`.
    Listo cuando dice `Now listening on: http://0.0.0.0:5089`. `http://localhost:5089/api/categorias` → 401 = anda.
