@@ -460,3 +460,220 @@ tbody tr:hover { background: #F8F6FB; }
   border: 0 !important;
   white-space: nowrap !important;
 }
+
+/* ── COMPROBANTE DE PAGO (<dialog>) ── */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(23, 17, 31, 0.56);
+}
+.comprobante-dialog {
+  margin: auto;
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(23, 17, 31, 0.28);
+  overflow: hidden;
+}
+.comprobante-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.comprobante-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.comprobante-dialog-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+}
+.comprobante-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+.comprobante-sheet {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  background: #fff;
+  color: #1a1a1a;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.comprobante-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--primary);
+  margin-bottom: 18px;
+}
+.comprobante-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.comprobante-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.comprobante-club {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  line-height: 1.2;
+}
+.comprobante-address {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.comprobante-meta {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.comprobante-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.comprobante-issued {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.comprobante-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+}
+.comprobante-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+.comprobante-field-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.comprobante-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.comprobante-table th,
+.comprobante-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.comprobante-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+  background: #FBFAFD;
+}
+.comprobante-table td:last-child,
+.comprobante-table th:last-child {
+  text-align: right;
+}
+.comprobante-total-row td {
+  border-top: 2px solid var(--primary);
+  border-bottom: none;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: #F4F2F8;
+}
+.comprobante-pay-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #FBFAFD;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+}
+.comprobante-footnote {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.comprobante-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    display: block;
+    min-height: auto;
+  }
+  .sidebar,
+  .main,
+  #modal-overlay,
+  #toast-container,
+  .comprobante-dialog-bar,
+  .comprobante-actions,
+  .comprobante-dialog::backdrop {
+    display: none !important;
+  }
+  .comprobante-dialog[open] {
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .comprobante-body {
+    padding: 0;
+    overflow: visible;
+  }
+  .comprobante-sheet {
+    border: 1px solid #d7d2e4;
+  }
+}
