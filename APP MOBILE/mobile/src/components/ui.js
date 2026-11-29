@@ -85,27 +85,46 @@ export function Screen({ titulo, subtitulo, tab, atras, derecha, scroll = true, 
     <View style={styles.flex}>{children}</View>
   );
 
+  const tieneAtras = Boolean(atras);
+  const contenidoDerecha = derecha ?? (tab ? (
+    <TouchableOpacity
+      onPress={salir}
+      hitSlop={10}
+      accessibilityRole="button"
+      accessibilityLabel="Cerrar sesión"
+    >
+      <Ionicons name="log-out-outline" size={22} color={colors.white} />
+    </TouchableOpacity>
+  ) : null);
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <View style={styles.headerSide}>
-          {atras && (
-            <TouchableOpacity onPress={() => navigation.goBack()} hitSlop={10}>
-              <Text style={styles.headerLink}>‹ {typeof atras === 'string' ? atras : 'Volver'}</Text>
+        {tieneAtras ? (
+          <View style={styles.headerSideLeft}>
+            <TouchableOpacity
+              style={styles.headerBackBtn}
+              onPress={() => navigation.goBack()}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel={typeof atras === 'string' ? atras : 'Volver'}
+            >
+              <Ionicons name="chevron-back" size={18} color="rgba(255,255,255,0.9)" />
+              <Text style={styles.headerLink} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+                {typeof atras === 'string' ? atras : 'Volver'}
+              </Text>
             </TouchableOpacity>
-          )}
-        </View>
-        <View style={styles.headerCenter}>
+          </View>
+        ) : null}
+        <View style={[styles.headerCenter, !tieneAtras && styles.headerCenterLeft]}>
           <Text style={styles.headerTitle} numberOfLines={1}>{titulo}</Text>
           {!!subtitulo && <Text style={styles.headerSub} numberOfLines={1}>{subtitulo}</Text>}
         </View>
-        <View style={[styles.headerSide, styles.headerRight]}>
-          {derecha ?? (tab ? (
-            <TouchableOpacity onPress={salir} hitSlop={10}>
-              <Ionicons name="log-out-outline" size={22} color={colors.white} />
-            </TouchableOpacity>
-          ) : null)}
-        </View>
+        {contenidoDerecha ? (
+          <View style={styles.headerSideRight}>{contenidoDerecha}</View>
+        ) : tieneAtras ? (
+          <View style={styles.headerSideSpacer} />
+        ) : null}
       </View>
 
       <KeyboardAvoidingView style={styles.contenido} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -117,12 +136,28 @@ export function Screen({ titulo, subtitulo, tab, atras, derecha, scroll = true, 
   );
 }
 
-// Botón de texto para el lado derecho del encabezado
-export const HeaderBtn = ({ label, onPress }) => (
-  <TouchableOpacity style={styles.headerBtn} onPress={onPress}>
-    <Text style={styles.headerBtnText}>{label}</Text>
-  </TouchableOpacity>
-);
+// Botón de acción compacto para el lado derecho del encabezado
+export const HeaderBtn = ({ label, icon, onPress }) => {
+  const esAlta = !icon && typeof label === 'string' && label.trim().startsWith('+');
+  const icono = icon ?? (esAlta ? 'add' : null);
+  const texto = esAlta ? label.replace(/^\+\s*/, '').trim() : label;
+
+  return (
+    <TouchableOpacity
+      style={styles.headerBtn}
+      onPress={onPress}
+      activeOpacity={0.75}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
+      {icono ? <Ionicons name={icono} size={16} color={colors.white} /> : null}
+      <Text style={styles.headerBtnText} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+        {texto}
+      </Text>
+    </TouchableOpacity>
+  );
+};
 
 // ── Bloques de contenido ──────────────────────────────────────────────────
 export const Card = ({ children, style, onPress }) =>
@@ -274,15 +309,38 @@ export const styles = StyleSheet.create({
   contenido: { flex: 1, backgroundColor: colors.bg },
   container: { flex: 1, backgroundColor: colors.primary },
 
-  header: { backgroundColor: colors.primary, paddingHorizontal: 14, paddingVertical: 12, flexDirection: 'row', alignItems: 'center' },
-  headerSide: { width: 82, justifyContent: 'center' },
-  headerRight: { alignItems: 'flex-end' },
-  headerCenter: { flex: 1, alignItems: 'center' },
+  header: {
+    backgroundColor: colors.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  headerSideLeft: { flexShrink: 0, justifyContent: 'center' },
+  headerSideRight: { flexShrink: 0, justifyContent: 'center', alignItems: 'flex-end' },
+  headerSideSpacer: { width: 56 },
+  headerBackBtn: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  headerCenter: { flex: 1, minWidth: 0, alignItems: 'center' },
+  headerCenterLeft: { alignItems: 'flex-start' },
   headerTitle: { color: colors.white, fontSize: 18, fontWeight: '700' },
-  headerSub: { color: 'rgba(255,255,255,0.72)', fontSize: 12, marginTop: 1 },
-  headerLink: { color: 'rgba(255,255,255,0.85)', fontSize: 14 },
-  headerBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.sm, borderWidth: 1, borderColor: 'rgba(255,255,255,0.45)' },
-  headerBtnText: { color: colors.white, fontSize: 13, fontWeight: '700' },
+  headerSub: { color: 'rgba(255,255,255,0.78)', fontSize: 12, marginTop: 1 },
+  headerLink: { color: 'rgba(255,255,255,0.9)', fontSize: 14, fontWeight: '500', includeFontPadding: false },
+  headerBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    minHeight: 34,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.34)',
+    flexShrink: 0,
+  },
+  headerBtnText: { color: colors.white, fontSize: 13, fontWeight: '700', includeFontPadding: false },
 
   body: { padding: 16, paddingBottom: 32, backgroundColor: colors.bg, flexGrow: 1 },
 
