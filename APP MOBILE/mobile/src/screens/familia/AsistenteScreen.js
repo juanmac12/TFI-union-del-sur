@@ -45,7 +45,7 @@ export default function AsistenteScreen() {
     return (
       <View style={[s.burbuja, propio ? s.propia : s.ajena, item.error && s.error]}>
         <Text style={[s.texto, propio && { color: colors.white }]}>{item.texto}</Text>
-        {item.sinIa && <Text style={s.pie}>Respuesta automática (sin IA configurada)</Text>}
+        {item.sinIa && <Text style={s.pie}>Respuesta automática</Text>}
       </View>
     );
   };
