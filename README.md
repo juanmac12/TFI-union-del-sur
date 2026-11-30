@@ -5,6 +5,25 @@ Administración, Entrenadores y Familias + panel web para Administración.
 
 **Equipo:** Cantero Juan Manuel · Valussi Agustín · Escobar Alabert Lucas
 
+**Tecnicatura Universitaria en Programación · UTN FRRe**
+
+## Documentación probatoria
+
+Toda la documentación que se anexa al trabajo está en esta carpeta de Google Drive:
+
+**[Documentación probatoria del TFI (Google Drive)](https://drive.google.com/drive/folders/1tVSTF0DqAGpihIGUlkMkGu7RZciq0eoY)**
+
+| Documento | Contenido |
+|---|---|
+| Plan de Trabajo TFI | plan presentado al inicio |
+| Documentación Técnica | requerimientos, diseño de la base de datos y maquetación |
+| Manual de Usuario | uso de la app según el rol |
+| Infografía TFI | resumen visual del proyecto |
+| DER y Arquitectura de la Aplicación | imágenes de los diagramas |
+| Video TFI | presentación del proyecto |
+| Informes - Convenio | informe final de cada alumno, informe del tutor y convenio marco |
+| Link YouTube - Figma - GitHub | enlaces al video, la maquetación y este repositorio |
+
 > El estado del trabajo, el reparto de ramas y las reglas del equipo están en [CLAUDE.md](CLAUDE.md).
 
 ## Estructura
@@ -12,13 +31,27 @@ Administración, Entrenadores y Familias + panel web para Administración.
 ```
 APP MOBILE/
   backend/     API REST · ASP.NET Core (.NET 10) + Dapper + MySQL + JWT
-  mobile/      App · React Native + Expo (21 pantallas, 3 roles)
+  mobile/      App · React Native + Expo 58 (21 pantallas, 3 roles)
   database/    union_del_sur.sql (base con datos de prueba) · union_del_sur.dbml (DER)
                init.sql (esquema documentado, con las claves foráneas)
 web-admin/     Panel web de Administración · HTML + CSS + JS
 instalar-mysql.ps1   Instala MySQL 8.4 y carga la base (una vez por PC)
 iniciar-app.bat      Levanta todo con doble clic
 ```
+
+## Funcionalidades
+
+| Módulo | App móvil | Panel web |
+|---|---|---|
+| Panel de reportes | Administración | sí |
+| Categorías, jugadores y hermanos | Administración · Entrenador (su plantel) | sí |
+| Cuotas y pagos, con descuento por hermanos | Administración · Familia (estado de cuenta) | sí, con comprobante imprimible en PDF |
+| Seguro, carnet de liga y habilitación del jugador | Administración · Familia (consulta) | seguros y carnets |
+| Asistencia | Entrenador · Familia (consulta) | sí |
+| Partidos y resultados | Entrenador · Familia | sí |
+| Recordatorio IA | Administración | sí |
+| Asistente IA | Familia | no |
+| Usuarios y roles | no | sí |
 
 ## Qué hace falta instalar
 
@@ -121,4 +154,4 @@ consultas frecuentes (cuota, próximo partido, seguro, asistencia). La app indic
 ## Identidad visual
 
 Colores tomados del escudo del club: violeta `#4F2D7F`, negro `#141414` y blanco. Están centralizados en
-`mobile/src/theme.js` (app) y en las variables `:root` de `web-admin/css/styles.css` (web).
+`APP MOBILE/mobile/src/theme.js` (app) y en las variables `:root` de `web-admin/css/styles.css` (web).
